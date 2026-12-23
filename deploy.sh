@@ -11,4 +11,4 @@ git push -q origin main
 git branch -D gh-pages 2>/dev/null || true
 git subtree split --prefix=site -b gh-pages >/dev/null
 git push -q -f origin gh-pages
-echo "Publicado: https://nodialab.github.io/kove-moto-chile/ (tarda 1-2 min)"
+echo "Publicado: https://fabmad-dev.github.io/kove-moto-chile/ (tarda 1-2 min)"
