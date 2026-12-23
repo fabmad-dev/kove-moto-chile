@@ -394,3 +394,5 @@ body.t-ra .hero-ra .roadbook b{color:var(--hfg,var(--ink))}body.t-ra .hero-ra .r
 /* tablet: la moto apilada no ocupa todo el ancho; anclas no quedan bajo el menú fijo */
 @media(max-width:1100px){.model .hero-stage{width:min(100%,640px);margin-inline:auto}}
 [id]{scroll-margin-top:84px}
+
+.foot-bot a{font-weight:700;color:#fff}
