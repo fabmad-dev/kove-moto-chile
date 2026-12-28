@@ -370,7 +370,7 @@ def campeones():
 {ph("smotos_KOVE-1-1.jpg", "Campeón mundial Supersport 300")}
 {ph("kove3.jpg", "Kove en pista, ronda de Portugal")}</section>
 <section class="cchile"><h2>Los que ya la probaron en Chile</h2><div>{ch}</div></section>
-<section class="cstory"><div class="reveal"><h2>Kove Italia: Europa y Six Days</h2>
+<section class="cstory citaly"><div class="reveal"><h2>Kove Italia: Europa y Six Days</h2>
 <p>El equipo ha logrado victorias en el Europeo FIM de Motorally 2025. En el ISDE de Bérgamo 2025 rompió esquemas: en vez de motos de enduro, presentó un equipo oficial completo con motos de rally.</p><ul>{tm}</ul></div>
 {ph("campioni-italiano.jpg", "Kove 800X Rally del equipo Aventura Racing")}
 {ph("kove-isde.jpg", "Gava, Zacchetti y Bottino en los Six Days")}</section>
