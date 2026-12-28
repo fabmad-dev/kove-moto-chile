@@ -11,7 +11,7 @@ _seen = {}
 
 def _find(name):
     order = ("orig", "extra")
-    for pre in ("extra4", "extra3", "extra2", "extra"):
+    for pre in ("extra5", "extra4", "extra3", "extra2", "extra"):
         if name.startswith(pre + ":"):
             name, order = name[len(pre) + 1:], (pre,)
     for d in order:
@@ -33,6 +33,8 @@ def im(name, full=1800):
         slug = "x-" + slug
     elif "/extra2/" in src:
         slug = "y-" + slug
+    elif "/extra5/" in src:
+        slug = "c-" + slug
     elif "/extra4/" in src:
         slug = "z-" + slug
     f, s = f"img/{slug}.webp", f"img/{slug}-s.webp"

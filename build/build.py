@@ -26,7 +26,7 @@ def url(name, R="", full=True):
     return R + (f if full else s)
 
 
-NAV = [("modelos.html", "Modelos"), ("distribuidores.html", "Distribuidores"), ("mantenciones.html", "Mantenciones"), ("nosotros.html", "Nosotros")]
+NAV = [("modelos.html", "Modelos"), ("campeones.html", "Campeones"), ("distribuidores.html", "Distribuidores"), ("mantenciones.html", "Mantenciones"), ("nosotros.html", "Nosotros")]
 
 
 def head(title, desc, R, body_cls="", extra_head=""):
@@ -77,7 +77,7 @@ def footer(R):
   <div class="foot-top">
     <div class="foot-brand">{logo}<p>Importador oficial en Chile: IMOTO S.A.</p></div>
     <div><h4>Modelos</h4>{ml}</div>
-    <div><h4>Kove Chile</h4><a href="{R}distribuidores.html">Distribuidores autorizados</a><a href="{R}mantenciones.html">Mantenciones</a><a href="{R}nosotros.html">Nosotros</a><a href="{R}nosotros.html#garantias">Garantías bienes durables</a></div>
+    <div><h4>Kove Chile</h4><a href="{R}campeones.html">Campeones en Kove</a><a href="{R}distribuidores.html">Distribuidores autorizados</a><a href="{R}mantenciones.html">Mantenciones</a><a href="{R}nosotros.html">Nosotros</a><a href="{R}nosotros.html#garantias">Garantías bienes durables</a></div>
     <div><h4>Contacto</h4><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp +56 9 7579 2659</a><a href="{IG}" target="_blank" rel="noopener">Instagram</a><a href="{FB}" target="_blank" rel="noopener">Facebook</a><a href="{R}contacto.html">Formulario de cotización</a></div>
   </div>
   <div class="foot-bot"><span>© 2026 Kove Moto Chile. Sitio desarrollado por <a href="https://fabianmc.dev" target="_blank" rel="noopener">fabianmc.dev</a>.</span><span>Los datos técnicos pueden variar según mercado. Imágenes referenciales.</span></div>
@@ -155,6 +155,7 @@ def home():
   <a class="scroll" href="#modelos" aria-label="Bajar">Scroll</a>
 </section>
 {ticker(["Ganadora de etapa en el Dakar", "Primera moto china campeona mundial de velocidad", "Más de 20.000 unidades vendidas (2021)", "Distribuidores en Santiago · La Serena · Viña · Concepción", "Hasta 95 HP", "Mantención oficial"])}
+{champs_band(R)}
 <section class="models" id="modelos">
   <div class="sec-head"><h2>Elige tu Kove</h2></div>
   <div class="rail" data-rail>{cards}</div>
@@ -331,6 +332,53 @@ def mantenciones():
     write("mantenciones.html", s)
 
 
+ARTICLE = "https://kovemotochile.cl/?page_id=823"
+
+
+def champs_band(R):
+    """Franja destacada que lleva a campeones.html (portada y Nosotros)."""
+    return f"""<section class="cband">{img("extra5:kove-campeon.jpeg", "", "Beñat Fernández celebra el título mundial de Supersport 300", R, full=True)}
+<div><h2>Campeones<br>del <em>mundo.</em></h2><p>Primera moto china en ganar un mundial de velocidad. Además: una etapa del Dakar y dos títulos europeos de rally.</p>
+<a class="btn" href="{R}campeones.html">Conoce a los campeones</a></div></section>"""
+
+
+def campeones():
+    R = ""
+    ph = lambda n, alt, cls="": f'<figure class="{cls} reveal">{img("extra5:" + n, "", alt, R, full=True)}<figcaption>{alt}</figcaption></figure>'
+    logros = [("Mundial", "Supersport 300 con Beñat Fernández y la 321 RR-S: primer mundial de una marca china."),
+              ("Dakar", "Kove ya ganó una etapa del rally más duro del mundo."),
+              ("Europeo", "Dos títulos consecutivos de rally, 2023 y 2024, con Matteo Bottino."),
+              ("Six Days", "Equipo oficial con motos de rally en el ISDE de Bérgamo 2025.")]
+    lg = "".join(f'<li class="reveal"><b>{a}</b><span>{b}</span></li>' for a, b in logros)
+    chile = [("Daniel_Gouet.png", "Daniel Gouet", "Dakariano · 450 Rally", "Parte de los pilotos chilenos que ya conocen la marca, aquí junto a la 450 Rally."),
+             ("Kove_450Rally.png", "Axel Heilenkötter", "Rallysta · 450 Rally", "Con experiencia en Dakar sudamericanos, destaca la fiabilidad: tras un rally y 5 días en rutas del Dakar en Copiapó, motor y suspensión respondieron muy bien."),
+             ("a0f2c0ae-1653-4be6-8817-96611f251c9f-1024x473.jpg", "Hernán Delfino", "Endurista · 800X-PRO", "La describe liviana y fácil de manejar, como una enduro «gorda», y la disfruta en el sur de Chile.")]
+    ch = "".join(f'<article class="reveal">{img("extra5:" + f, "", n, R, full=True)}<div><span>{r}</span><h3>{n}</h3><p>{t}</p></div></article>' for f, n, r, t in chile)
+    team = [("Matteo Bottino", "800X Rally", "Bicampeón europeo de Motorally (2023 y 2024)."),
+            ("Cesare Zacchetti", "450 Rally", "Veterano del Dakar y figura histórica de los rallies africanos."),
+            ("Andrea Gava", "450 Rally", "6.º en la general del Italiano de Motorally 2024 y ganador de Malle Moto en el Hellas Rally 2025.")]
+    tm = "".join(f'<li><h3>{n}</h3><span>{m}</span><p>{t}</p></li>' for n, m, t in team)
+    s = head("Campeones en Kove — Kove Moto Chile", "Mundial Supersport 300, Dakar, Europeo de Rally, Six Days y pilotos chilenos en Kove.", R, "page-champs")
+    s += nav(R, "campeones.html")
+    s += f"""<section class="page-hero"><h1>Campeones<br>en <em>Kove.</em></h1><p class="lead">Desde 2017 Kove se prueba en competencia: eligió el Dakar como punto de lanzamiento y hoy suma un título mundial de velocidad.</p></section>
+<section class="cred cred-full"><ul>{lg}</ul></section>
+<section class="cstory"><div class="reveal"><h2>El mundial de Supersport 300</h2>
+<p>Kove entró al campeonato con pilotos sin experiencia y poca velocidad. Tres años después, es campeona del mundo.</p>
+<p>Beñat Fernández llegó a Jerez con una sólida ventaja y la perdió en la primera carrera, tras un incidente que lo sacó de pista. El domingo respondió: ganó el título con una frenada en la última curva de la última vuelta.</p>
+<p>Fue además el último mundial de la historia de la categoría Supersport 300.</p></div>
+{ph("kove-campeon.jpeg", "Beñat Fernández, campeón mundial de Supersport 300")}
+{ph("smotos_KOVE-1-1.jpg", "Campeón mundial Supersport 300")}
+{ph("kove3.jpg", "Kove en pista, ronda de Portugal")}</section>
+<section class="cchile"><h2>Los que ya la probaron en Chile</h2><div>{ch}</div></section>
+<section class="cstory"><div class="reveal"><h2>Kove Italia: Europa y Six Days</h2>
+<p>El equipo ha logrado victorias en el Europeo FIM de Motorally 2025. En el ISDE de Bérgamo 2025 rompió esquemas: en vez de motos de enduro, presentó un equipo oficial completo con motos de rally.</p><ul>{tm}</ul></div>
+{ph("campioni-italiano.jpg", "Kove 800X Rally del equipo Aventura Racing")}
+{ph("kove-isde.jpg", "Gava, Zacchetti y Bottino en los Six Days")}</section>
+<section class="cend"><p>Fuente: artículo de Revista SMotos publicado en <a href="{ARTICLE}" target="_blank" rel="noopener">Campeones en Kove</a>.</p><a class="btn" href="contacto.html">Cotiza tu Kove</a></section>"""
+    s += footer(R)
+    write("campeones.html", s)
+
+
 def nosotros():
     R = ""
     s = head("Nosotros — Kove Moto Chile", "Historia de KOVE MOTO, logros globales, campeones en Chile y garantías para bienes durables.", R, "page-about")
@@ -340,9 +388,7 @@ def nosotros():
  <article class="reveal"><h3>Logros y presencia global</h3><p>En 2021 superó las 20.000 unidades vendidas con un crecimiento anual promedio del 40%. Hoy exporta más de 5.000 unidades. En España se comercializa como Macbor Montana XR5 y en la República Checa como Jawa RVM 500.</p></article>
  <article class="reveal"><h3>Poder y tecnología</h3><p>Cuarta marca china en ventas de motos sobre 300 cc. Su 500X ADV lidera la producción nacional de ADV. Fábricas en Chongqing y Chengdu y un equipo de diseño de 113 personas.</p></article>
  <article class="reveal"><h3>Visión futura</h3><p>Seguirá invirtiendo en investigación, desarrollo y diseño para reforzar su imagen de marca tecnológica y de alto rendimiento.</p></article></section>
-<section class="champs"><div class="champs-photo">{img("2025-Dakar-Rally-WESTx1000-1-15-3-scaled.jpg", "", "Dakar")}</div><div class="champs-copy"><h2>Los que ya la probaron en Chile</h2>
-<p>Kove llegó oficialmente de la mano de Importadora IMOTO S.A. Entre quienes conocen la marca están el dakariano <b>Daniel Gouet</b> (450 Rally), el rallysta <b>Axel Heilenkötter</b> y el endurista <b>Hernán Delfino</b>.</p>
-<p>La línea chilena incluye la 450RR de cuatro cilindros, las adventure 510X y 800X-PRO (también con kit de tres maletas) y las rally 450 Rally y 800X Rally.</p></div></section>
+{champs_band(R)}
 <section class="legal" id="garantias"><h2>Garantías para bienes durables</h2><p>En cumplimiento de la Ley 19.496, se informa que una motocicleta es un bien durable compuesto por componentes complejos, cada uno con su propia vida útil. La duración depende de las condiciones de uso y kilómetros recorridos, la carga, el camino por el que se circula y el cumplimiento del plan de mantenimiento periódico recomendado por la marca.</p><p>Consulta los términos completos con tu distribuidor autorizado.</p></section>"""
     s += footer(R)
     write("nosotros.html", s)
@@ -363,7 +409,7 @@ if __name__ == "__main__":
         os.makedirs(os.path.join(SITE, d), exist_ok=True)
         for f in os.listdir(os.path.join(ROOT, "assets", "pdf")):
             shutil.copy(os.path.join(ROOT, "assets", "pdf", f), os.path.join(SITE, d, f))
-    home(); modelos(); distribuidores(); mantenciones(); nosotros(); contacto()
+    home(); modelos(); distribuidores(); mantenciones(); campeones(); nosotros(); contacto()
     for m in MODELS:
         model_page(m)
     print("ok", len(os.listdir(os.path.join(SITE, "img"))), "imgs")
