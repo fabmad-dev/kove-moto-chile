@@ -396,3 +396,27 @@ body.t-ra .hero-ra .roadbook b{color:var(--hfg,var(--ink))}body.t-ra .hero-ra .r
 [id]{scroll-margin-top:84px}
 
 .foot-bot a{font-weight:700;color:#fff}
+
+/* Campeones */
+.cband{position:relative;display:flex;align-items:flex-end;min-height:min(640px,82vh);overflow:hidden;isolation:isolate}
+.cband>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:-2}
+.cband:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,8,10,.94) 25%,rgba(6,8,10,.35) 70%,transparent)}
+.cband>div{padding:64px var(--pad);max-width:640px}.cband h2{font-size:clamp(52px,8vw,110px);line-height:.9;margin-bottom:20px}.cband h2 em{color:#f5b700}.cband p{color:#d5dcde;margin-bottom:28px}
+.page-champs{--ac:#f5b700}.cred-full{display:block}.cred-full ul{max-width:1100px;margin-inline:auto}
+.cstory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:90px var(--pad);align-items:start}
+.cstory h2,.cchile h2{font-size:clamp(34px,4.4vw,62px);margin-bottom:24px}.cstory p{color:#c9d0d2;margin-bottom:16px}
+.cstory figure{margin:0}.cstory img{width:100%;height:auto;border-radius:var(--r);display:block}.cstory figcaption{color:var(--mut);font-size:13px;padding-top:10px}
+.cstory ul{list-style:none;padding:0;margin-top:28px}.cstory li{border-top:1px solid var(--line);padding:18px 0}.cstory li h3{display:inline;margin-right:12px}.cstory li span{color:var(--ac);font:700 12px var(--fm)}.cstory li p{margin:8px 0 0}
+.cchile{padding:90px var(--pad);background:var(--bg2)}.cchile>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cchile article{background:var(--bg3);border-radius:var(--r);overflow:hidden}.cchile img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block}
+.cchile article div{padding:24px}.cchile span{color:var(--ac);font:700 12px var(--fm)}.cchile h3{margin:8px 0}.cchile p{color:#c9d0d2}
+.cend{padding:60px var(--pad);text-align:center}.cend p{color:var(--mut);margin-bottom:24px}.cend p a{text-decoration:underline}
+@media(max-width:900px){.cstory,.cchile>div{grid-template-columns:1fr}.cband:after{background:linear-gradient(0deg,rgba(6,8,10,.95) 35%,rgba(6,8,10,.3))}}
+@media(min-width:821px) and (max-width:1100px){.links{gap:16px;font-size:12px;letter-spacing:.06em}}
+.cred-full li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cred-full ul{list-style:none;padding:60px var(--pad)}.cred-full li b{font:800 30px/1 var(--fd);font-style:italic;color:var(--ac);text-transform:uppercase}
+/* Botón "Cotiza" del menú: sin borde de otro color; en modelos y campeones, el color dominante de la página */
+.nav .cta-nav{border-color:transparent}
+.t-450rr{--cta:#c8261b;--cta-fg:#fff}.t-510x{--cta:#1e4fd8;--cta-fg:#fff}.t-800x-touring{--cta:#0c6b62;--cta-fg:#fff}
+.model .nav.solid .cta-nav,.page-champs .nav .cta-nav{background:var(--cta,var(--ac));color:var(--cta-fg,#0b0b0a)!important}
+.cred.cred-full{min-height:0}
