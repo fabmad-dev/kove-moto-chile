@@ -420,3 +420,7 @@ body.t-ra .hero-ra .roadbook b{color:var(--hfg,var(--ink))}body.t-ra .hero-ra .r
 .t-450rr{--cta:#c8261b;--cta-fg:#fff}.t-510x{--cta:#1e4fd8;--cta-fg:#fff}.t-800x-touring{--cta:#0c6b62;--cta-fg:#fff}
 .model .nav.solid .cta-nav,.page-champs .nav .cta-nav{background:var(--cta,var(--ac));color:var(--cta-fg,#0b0b0a)!important}
 .cred.cred-full{min-height:0}
+/* Kove Italia: texto a todo el ancho, pilotos en 3 columnas, fotos lado a lado */
+.citaly>div{grid-column:1/-1}.citaly ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:16px}
+.citaly li{background:var(--bg3);border-top:3px solid var(--ac);border-radius:var(--r);padding:28px}.citaly li h3{display:block;margin:0 0 8px;font-size:34px}.citaly li p{margin-top:14px}
+@media(max-width:900px){.citaly ul{grid-template-columns:1fr}}
